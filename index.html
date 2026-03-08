@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>手滑撤回王</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="bg-noise" aria-hidden="true"></div>
+
+    <section id="startScreen" class="screen start-screen active">
+      <h1>手滑撤回王</h1>
+      <p class="subtitle">消息倒计时发出，手滑一下就社死。</p>
+
+      <div class="rule-card">
+        <p>你只能点 <strong>危险消息</strong> 来撤回。</p>
+        <p>漏掉危险消息会拉满 <strong>尴尬值</strong>。</p>
+        <p>误撤正常消息会扣 <strong>关系值</strong>。</p>
+        <p>连撤成功会涨冷静槽，满槽触发 2.5 秒 <strong>子弹时间</strong>。</p>
+      </div>
+
+      <div class="best-score">历史最高：<span id="bestScoreStart">0</span></div>
+      <button id="startBtn" class="primary-btn" type="button">开局救命</button>
+      <p class="hint">规则极短，压力极大。</p>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <header class="hud">
+        <div class="hud-top">
+          <div class="score-box">分数 <span id="scoreValue">0</span></div>
+          <div class="score-box">连击 <span id="comboValue">0</span></div>
+          <div class="score-box">救回 <span id="rescuedValue">0</span></div>
+        </div>
+
+        <div class="meter-row">
+          <div class="meter">
+            <label for="embarrassmentBar">尴尬值</label>
+            <div class="meter-track danger">
+              <div id="embarrassmentBar" class="meter-fill"></div>
+            </div>
+          </div>
+          <div class="meter">
+            <label for="relationshipBar">关系值</label>
+            <div class="meter-track relation">
+              <div id="relationshipBar" class="meter-fill"></div>
+            </div>
+          </div>
+          <div class="meter">
+            <label for="calmBar">冷静槽</label>
+            <div class="meter-track calm">
+              <div id="calmBar" class="meter-fill"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div id="bulletTimeIndicator" class="bullet-time-indicator">子弹时间 x0.45</div>
+      <div id="cardsArea" class="cards-area" aria-live="polite"></div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen">
+      <h2 id="resultTitle">差点就社死</h2>
+      <p id="resultDesc" class="result-desc"></p>
+
+      <div class="result-grid">
+        <div><span>最终分数</span><strong id="finalScore">0</strong></div>
+        <div><span>救回危险</span><strong id="finalRescued">0</strong></div>
+        <div><span>最高连击</span><strong id="finalCombo">0</strong></div>
+        <div><span>误撤次数</span><strong id="finalWrong">0</strong></div>
+        <div><span>漏撤次数</span><strong id="finalMissed">0</strong></div>
+        <div><span>历史最高</span><strong id="bestScoreResult">0</strong></div>
+      </div>
+
+      <textarea id="shareText" class="share-text" readonly></textarea>
+      <button id="copyShareBtn" class="secondary-btn" type="button">复制战绩文案</button>
+      <button id="restartBtn" class="primary-btn" type="button">再来一局</button>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
